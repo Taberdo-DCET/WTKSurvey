@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Survey</title>
+    <link rel="stylesheet" href="survey.css">
+</head>
+<body>
+
+    <div class="language-wrapper">
+        <div class="language-btn" id="langBtn">
+            English <span class="arrow">^</span>
+        </div>
+        <div class="language-dropdown" id="langDropdown">
+            <div class="lang-option selected">English</div>
+            <div class="lang-option">Chinese</div>
+            <div class="lang-option">Italian</div>
+            <div class="lang-option">German</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div class="logo-box">
+                <img src="img/red.png" alt="Radisson RED">
+            </div>
+        </div>
+
+        <div id="step-1">
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span>Page 1 of 3</span>
+                    <span class="next-text">Next</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 33%;"></div>
+                </div>
+            </div>
+
+            <div class="survey-form">
+                <div class="question-block">
+                    <p class="question-text">
+                        Dear guest, based on your recent stay, how likely are you to recommend 
+                        <strong>Four Seasons Hotel Hangzhou at West Lake</strong> to others?
+                    </p>
+                    <div class="scale-labels">
+                        <span>Extremely Likely</span>
+                        <span>Not at all Likely</span>
+                    </div>
+                    <div class="nps-scale">
+                        <button class="nps-btn score-10" data-value="10">10</button>
+                        <button class="nps-btn score-9" data-value="9">9</button>
+                        <button class="nps-btn score-8" data-value="8">8</button>
+                        <button class="nps-btn score-7" data-value="7">7</button>
+                        <button class="nps-btn score-6" data-value="6">6</button>
+                        <button class="nps-btn score-5" data-value="5">5</button>
+                        <button class="nps-btn score-4" data-value="4">4</button>
+                        <button class="nps-btn score-3" data-value="3">3</button>
+                        <button class="nps-btn score-2" data-value="2">2</button>
+                        <button class="nps-btn score-1" data-value="1">1</button>
+                    </div>
+                    
+                    <div class="dashed-line"></div>
+
+                    <div id="high-score-content" style="display: none;">
+                        <p class="feedback-text">
+                            We are thrilled you enjoyed your stay with us! Please tell us more about your experience.
+                        </p>
+                        <textarea class="feedback-input"></textarea>
+                        <div class="dashed-line"></div>
+                    </div>
+
+                    <div id="low-score-content" style="display: none;">
+                        <p class="feedback-text">
+                            We are sorry to hear that. Please share your experience with us.
+                        </p>
+                        <textarea class="feedback-input"></textarea>
+                        <div class="dashed-line"></div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+    <p class="question-text">What is the purpose of your current trip?</p>
+    <div class="purpose-group">
+        <button class="purpose-btn">Business trip</button>
+        <button class="purpose-btn">Family</button>
+        <button class="purpose-btn">Couple</button>
+        <button class="purpose-btn">Solo</button>
+        <button class="purpose-btn last" id="purpose-other-btn">Other</button>
+    </div>
+    <div id="purpose-specify-block" style="display: none; margin-top: 15px;">
+        <textarea class="feedback-input" style="height: 50px;" placeholder="Please specify"></textarea>
+    </div>
+</div>
+
+                <div class="question-block">
+                    <p class="question-text">How did you make the reservation for this accommodation?</p>
+                    <div class="custom-select-wrapper">
+                        <select class="custom-select" id="reservation-select">
+                            <option value="" disabled selected>Select</option>
+                            <option value="Booking.com">Booking.com</option>
+                            <option value="Ctrip.com">Ctrip.com</option>
+                            <option value="Expedia">Expedia</option>
+                            <option value="Google">Google</option>
+                            <option value="Tripadvisor">Tripadvisor</option>
+                            <option value="Agoda">Agoda</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div id="reservation-specify-block" style="display: none; margin-top: 15px;">
+                        <input type="text" class="feedback-input" style="height: 50px;" placeholder="Please specify">
+                    </div>
+                </div>
+
+                <div class="footer-action">
+                    <button class="next-btn" id="btn-next-step1">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="step-2" style="display: none;">
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span class="back-text clickable" id="header-back-link-2">Return</span>
+                    <span class="center-text">Page 2 of 3</span>
+                    <span class="next-text">Next</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 66%;"></div>
+                </div>
+            </div>
+
+            <div class="survey-form">
+                <div class="question-block">
+                    <p class="question-text">
+                        Which of the following area(s) most affected your experience during this stay?
+                    </p>
+                    
+                    <div class="checkbox-list">
+                        <div class="category-item" data-category="Location & Neighbourhood" data-sub="Accessibility, Neighborhood facilities, Safety, Views">
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="experience" value="location">
+                                <span class="checkmark"></span>
+                                <span class="label-text">1. Location & Neighbourhood (Accessibility, Neighbourhood facilities, Safety, Views)</span>
+                            </label>
+                        </div>
+
+                        <div class="category-item" data-category="Cleanness" data-sub="Room hygiene, Bathroom hygiene, Public area hygiene, Odour">
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="experience" value="cleanness">
+                                <span class="checkmark"></span>
+                                <span class="label-text">2. Cleanness (Room hygiene, Bathroom hygiene, Public area hygiene, Odour)</span>
+                            </label>
+                        </div>
+
+                        <div class="category-item" data-category="Room Facilities & Comfort" data-sub="Bed quality, Sound insulation, Air conditioning/heating">
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="experience" value="room">
+                                <span class="checkmark"></span>
+                                <span class="label-text">3. Room Facilities & Comfort (Bed quality, Sound insulation, Air conditioning/heating)</span>
+                            </label>
+                        </div>
+
+                        <div class="category-item" data-category="Hotel Amenities & Atmosphere" data-sub="Wi-Fi & Internet, Gym, Swimming pool, Spa">
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="experience" value="amenities">
+                                <span class="checkmark"></span>
+                                <span class="label-text">4. Hotel Amenities & Atmosphere (Wi-Fi & Internet, Gym, Swimming pool, Spa)</span>
+                            </label>
+                        </div>
+
+                        <div class="category-item" data-category="Food & Beverage" data-sub="Breakfast, Restaurant, Bar, In-room dining, Service and efficiency">
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="experience" value="food">
+                                <span class="checkmark"></span>
+                                <span class="label-text">5. Food & Beverage (Breakfast, Restaurant, Bar, In-room dining, Service and efficiency)</span>
+                            </label>
+                        </div>
+
+                        <div class="category-item" data-category="Guest Experience & Service" data-sub="Booking, Membership benefits, Special request handling">
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="experience" value="service">
+                                <span class="checkmark"></span>
+                                <span class="label-text">6. Guest Experience & Service (Booking, Membership benefits, Special request handling)</span>
+                            </label>
+                        </div>
+
+                        <div class="category-item" data-category="Value for Money" data-sub="Price fairness, Experience matching price, Hidden fees">
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="experience" value="value">
+                                <span class="checkmark"></span>
+                                <span class="label-text">7. Value for Money (Price fairness, Experience matching price, Hidden fees)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="dynamic-rating-area"></div>
+                </div>
+
+                <div class="footer-action space-between">
+                    <button class="back-btn" id="btn-back-step2">Back</button>
+                    <button class="next-btn" id="btn-next-step2">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="step-3" style="display: none;">
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span class="back-text clickable" id="header-back-link-3">Return</span>
+                    <span class="center-text">Page 3 of 3</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <div class="survey-form">
+                <div class="question-block">
+                    <p class="question-text">Will you recommend this hotel to others?</p>
+                    <div class="radio-group">
+                        <label class="radio-row">
+                            <input type="radio" name="recommend" value="yes">
+                            <span class="radio-mark"></span>
+                            <span class="label-text">Yes, I would recommend it</span>
+                        </label>
+                        <label class="radio-row">
+                            <input type="radio" name="recommend" value="no">
+                            <span class="radio-mark"></span>
+                            <span class="label-text">No, I wouldn't recommend it</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question-text">Please share with us any comments or suggestions for improvements.</p>
+                    <textarea class="feedback-input" style="height: 150px;"></textarea>
+                </div>
+
+                <div class="footer-action space-between">
+                    <button class="back-btn" id="btn-back-step3">Back</button>
+                    <button class="next-btn" id="btn-submit">Submit</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="thank-you-page" style="display: none; text-align: center; padding-top: 40px;">
+            <p class="question-text" style="font-weight: 700; margin-bottom: 10px;">Dear guest, thank you for taking the time to tell us about your experience.</p>
+            <p class="question-text" style="font-weight: 700; margin-bottom: 50px;">We look forward to welcoming you back to Radisson RED Hotel, Vienna.</p>
+            
+            <div style="margin-bottom: 50px;">
+                <img src="img/submit.png" alt="Submitted" style="width: 120px; height: auto;">
+            </div>
+
+            <p class="question-text" style="color: #666; font-size: 16px;">Please exit this survey by closing your web browser window.</p>
+        </div>
+
+        <div class="footer-branding">
+            Powered by <img src="img/union.png" alt="Where to know" style="height: 11px; vertical-align: middle; margin-left: 5px; margin-bottom: 3px;">
+        </div>
+    </div>
+
+    <script src="survey.js"></script>
+</body>
+</html>
